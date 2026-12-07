@@ -118,7 +118,7 @@
     "install.dlText": "O .exe de ~120 KB acima roda direto. Sem instalador, sem runtime.",
     "dl.download": "Baixar →",
     "dl.guide": "Ver o guia →",
-    "install.signNote": "O binário ainda não tem assinatura de código, então o SmartScreen do Windows vai pedir confirmação uma vez. É esperado numa versão alfa.",
+    "install.signNote": "Os releases para Windows são assinados — assinatura gratuita oferecida pelo SignPath.io, certificado pela SignPath Foundation.",
     "install.build": "Ou compile você mesmo",
     "install.defTitle": "Tornar padrão para .html",
     "install.defText": "Uma vez, três cliques. O Windows não deixa um programa fazer isso sozinho.",
@@ -190,6 +190,7 @@
     "footer.release": "Release",
     "footer.license": "Licença MIT",
     "footer.security": "Segurança",
+    "footer.codesign": "Política de assinatura",
     "footer.top": "Voltar ao topo ↑",
 
     "privacy.kicker": "Privacidade",

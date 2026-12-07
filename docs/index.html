@@ -40,7 +40,7 @@
   }
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.1.0.2">
+  <link rel="stylesheet" href="styles.css?v=1.1.0.3">
 </head>
 <body id="top">
 
@@ -389,8 +389,8 @@
             <h3 data-i18n="install.dl">Windows</h3>
             <p class="muted" data-i18n="install.dlText">The ~120 KB .exe above runs as-is. No installer, no runtime.</p>
             <div class="side-note" data-i18n="install.signNote">
-              The binary is not code-signed yet, so Windows SmartScreen will ask for confirmation
-              once. That is expected for an alpha build.
+              Windows releases are code signed — free code signing provided by SignPath.io,
+              certificate by SignPath Foundation.
             </div>
           </div>
           <div class="os-note">
@@ -745,6 +745,7 @@
         <a href="https://github.com/benedetleandro/fenestra/releases/latest" target="_blank" rel="noopener" data-i18n="footer.release">Release</a>
         <a href="https://github.com/benedetleandro/fenestra/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footer.license">MIT License</a>
         <a href="https://github.com/benedetleandro/fenestra/blob/main/SECURITY.md" target="_blank" rel="noopener" data-i18n="footer.security">Security</a>
+        <a href="code-signing.html" data-i18n="footer.codesign">Code signing policy</a>
         <a href="presentation.html" data-i18n="pres.foot.link">Presentation</a>
         <a href="privacy.html" data-i18n="privacy.link">Privacy</a>
         <a href="#top" data-i18n="footer.top">Back to top ↑</a>
@@ -776,8 +777,8 @@
     </div>
   </div>
 
-  <script src="locales.js?v=1.1.0.2"></script>
-  <script src="app.js?v=1.1.0.2"></script>
+  <script src="locales.js?v=1.1.0.3"></script>
+  <script src="app.js?v=1.1.0.3"></script>
   <script>
   (function () {
     try { if (localStorage.getItem("fenestra-privacy") === "1") return; } catch (e) {}
