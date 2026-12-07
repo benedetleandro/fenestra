@@ -8,8 +8,25 @@ if (-not (Test-Path $csc)) { throw "csc.exe not found" }
 $version = (Get-Content (Join-Path $root 'VERSION') -Raw).Trim()
 if (-not $version) { throw "VERSION is empty" }
 
+# Assembly metadata: SignPath requires the product name and version attributes to
+# be set, and FileVersion must be numeric (four parts).
+$parts = @(($version -split '\.') | ForEach-Object { if ($_ -match '^\d+$') { [int]$_ } else { 0 } })
+while ($parts.Count -lt 4) { $parts += 0 }
+$fileVersion = ($parts[0..3] -join '.')
+
 $buildInfo = Join-Path $root 'src\BuildInfo.cs'
 $content = @"
+using System.Reflection;
+
+[assembly: AssemblyTitle("Fenestra")]
+[assembly: AssemblyDescription("Serves a local build over localhost when you double-click an .html file")]
+[assembly: AssemblyProduct("Fenestra")]
+[assembly: AssemblyCompany("Fenestra contributors")]
+[assembly: AssemblyCopyright("MIT License - Fenestra contributors")]
+[assembly: AssemblyVersion("$fileVersion")]
+[assembly: AssemblyFileVersion("$fileVersion")]
+[assembly: AssemblyInformationalVersion("$version")]
+
 namespace Fenestra
 {
     internal static class BuildInfo
