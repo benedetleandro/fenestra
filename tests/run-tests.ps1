@@ -47,7 +47,40 @@ function Check {
 }
 
 $env:FENESTRA_NO_OPEN = '1'
-$proc = Start-Process -FilePath $exe -ArgumentList ('"' + (Join-Path $tmp 'index.html') + '"') -PassThru
+
+# Windows can refuse to start the binary before any of our code runs. The error
+# message is localized and says nothing useful, so look for the Code Integrity
+# event that names this file and explain the actual cause.
+try {
+    $proc = Start-Process -FilePath $exe -ArgumentList ('"' + (Join-Path $tmp 'index.html') + '"') -PassThru -ErrorAction Stop
+}
+catch {
+    Write-Host ("`nCould not start {0}." -f $exe) -ForegroundColor Red
+    Write-Host ("  " + $_.Exception.Message) -ForegroundColor Red
+
+    # The event is written a moment after the failure, so retry briefly.
+    $blocked = $null
+    for ($i = 0; $i -lt 5 -and -not $blocked; $i++) {
+        if ($i -gt 0) { Start-Sleep -Milliseconds 400 }
+        $blocked = Get-WinEvent -FilterHashtable @{
+            LogName   = 'Microsoft-Windows-CodeIntegrity/Operational'
+            Id        = 3077
+            StartTime = (Get-Date).AddMinutes(-2)
+        } -ErrorAction SilentlyContinue | Where-Object { $_.Message -match 'Fenestra' }
+    }
+
+    if ($blocked) {
+        Write-Host "`nWindows blocked the binary before it ran (Code Integrity event 3077)." -ForegroundColor Yellow
+        Write-Host "On Windows 11 this is normally Smart App Control, policy VerifiedAndReputableDesktop:" -ForegroundColor Yellow
+        Write-Host "it refuses binaries it cannot vouch for, offers no 'run anyway', and blocks every" -ForegroundColor Yellow
+        Write-Host "new build because the hash changes. Options: sign the binary, or turn Smart App" -ForegroundColor Yellow
+        Write-Host "Control off (irreversible without reinstalling Windows). CI is unaffected." -ForegroundColor Yellow
+        Remove-Item Env:\FENESTRA_NO_OPEN -ErrorAction SilentlyContinue
+        Remove-Item $tmp -Recurse -Force -ErrorAction SilentlyContinue
+        exit 2
+    }
+    throw
+}
 
 try {
     $port = 0
