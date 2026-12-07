@@ -27,6 +27,38 @@ O Fenestra é alpha. Releases são **marcos**, não cada commit.
 6. Atualizar o tap do Homebrew com as URLs e o SHA-256 novos.
 7. Fechar as issues e o milestone.
 
+## Assinatura de código
+
+O binário para Windows é assinado pela SignPath Foundation dentro do workflow de
+release. Três coisas são configuradas uma única vez, no início:
+
+- Criar o projeto, a signing policy e a artifact configuration no SignPath. A
+  configuração fica em
+  [`.github/signpath/artifact-configuration.xml`](.github/signpath/artifact-configuration.xml)
+  e recusa um binário cujo `ProductName` ou `ProductVersion` não bata com o
+  `VERSION`.
+- Gravar o API token como secret `SIGNPATH_API_TOKEN`.
+- Gravar os slugs como variáveis do repositório: `SIGNPATH_ORGANIZATION_ID`,
+  `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`,
+  `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG`.
+
+Enquanto essas variáveis não existirem, o release sai sem assinatura e o
+workflow passa do mesmo jeito. Com elas, cada tag ganha estes passos:
+
+1. O workflow envia o `bin/Fenestra.exe` e abre um pedido de assinatura.
+2. **Um mantenedor aprova o pedido na interface web do SignPath.** Nada é
+   assinado automaticamente; sem essa aprovação o job espera e falha.
+3. O arquivo assinado substitui o build, e o job para se
+   `Get-AuthenticodeSignature` não retornar `Valid`.
+4. O `SHA256SUMS` é calculado sobre o arquivo assinado, não sobre o sem
+   assinatura.
+
+Confira um release antes de anunciá-lo:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+```
+
 ## Versionamento
 
 `0.x` enquanto alpha. Mudanças que quebram sobem a minor. Correções entram no

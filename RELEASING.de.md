@@ -30,6 +30,40 @@ Fenestra ist im Alpha-Stadium. Releases sind **Meilensteine**, nicht jeder Commi
 6. Aktualisieren Sie den Homebrew-Tap mit den neuen URLs und SHA-256.
 7. Schließen Sie die Issues und den Meilenstein.
 
+## Signierung
+
+Die Windows-Binärdatei wird im Release-Workflow von SignPath Foundation
+signiert. Drei Dinge werden einmalig eingerichtet:
+
+- Projekt, Signing Policy und Artifact Configuration in SignPath anlegen. Die
+  Konfiguration liegt in
+  [`.github/signpath/artifact-configuration.xml`](.github/signpath/artifact-configuration.xml)
+  und lehnt eine Binärdatei ab, deren `ProductName` oder `ProductVersion` nicht
+  zu `VERSION` passt.
+- Den API-Token als Secret `SIGNPATH_API_TOKEN` hinterlegen.
+- Die Slugs als Repository-Variablen hinterlegen: `SIGNPATH_ORGANIZATION_ID`,
+  `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`,
+  `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG`.
+
+Solange diese Variablen fehlen, wird das Release unsigniert veröffentlicht und
+der Workflow läuft trotzdem durch. Mit ihnen kommen bei jedem Tag diese Schritte
+dazu:
+
+1. Der Workflow lädt `bin/Fenestra.exe` hoch und stellt eine Signaturanfrage.
+2. **Ein Maintainer gibt die Anfrage in der SignPath-Weboberfläche frei.**
+   Nichts wird automatisch signiert; ohne diese Freigabe wartet der Job und
+   schlägt dann fehl.
+3. Die signierte Datei ersetzt den Build, und der Job bricht ab, wenn
+   `Get-AuthenticodeSignature` nicht `Valid` meldet.
+4. `SHA256SUMS` wird über die signierte Datei berechnet, nicht über die
+   unsignierte.
+
+Prüfen Sie ein Release, bevor Sie es ankündigen:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+```
+
 ## Versionierung
 
 `0.x` im Alpha-Stadium. Breaking Changes erhöhen die Minor-Version. Korrekturen

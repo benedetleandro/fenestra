@@ -29,6 +29,37 @@ Fenestra is 1.x. Releases are **milestones**, not every commit.
 8. Update the Homebrew tap with the new URLs and SHA-256.
 9. Close the issues and the milestone.
 
+## Code signing
+
+The Windows binary is signed by SignPath Foundation inside the release workflow.
+Three things are set up once, at the start:
+
+- Create the project, the signing policy and the artifact configuration in
+  SignPath. The configuration lives in
+  [`.github/signpath/artifact-configuration.xml`](.github/signpath/artifact-configuration.xml)
+  and refuses a binary whose `ProductName` or `ProductVersion` does not match
+  `VERSION`.
+- Store the API token as the `SIGNPATH_API_TOKEN` secret.
+- Store the slugs as repository variables: `SIGNPATH_ORGANIZATION_ID`,
+  `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`,
+  `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG`.
+
+While those variables are unset the release is published unsigned and the
+workflow still passes. With them set, every tag adds these steps:
+
+1. The workflow uploads `bin/Fenestra.exe` and submits a signing request.
+2. **A maintainer approves the request in the SignPath web interface.** Nothing
+   is signed automatically; without that approval the job waits and then fails.
+3. The signed file replaces the build, and the job stops unless
+   `Get-AuthenticodeSignature` reports `Valid`.
+4. `SHA256SUMS` is computed from the signed file, not from the unsigned one.
+
+Check a release before announcing it:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+```
+
 ## Versioning
 
 `1.x` is stable. Breaking changes bump the major version. Fixes go into the

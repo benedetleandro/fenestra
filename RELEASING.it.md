@@ -29,6 +29,38 @@ Fenestra è alpha. Le release sono **milestone**, non ogni commit.
 6. Aggiorna il tap Homebrew con i nuovi URL e lo SHA-256.
 7. Chiudi le issue e la milestone.
 
+## Firma del codice
+
+Il binario per Windows è firmato da SignPath Foundation dentro il workflow di
+release. Tre cose si configurano una volta sola, all'inizio:
+
+- Creare progetto, signing policy e artifact configuration in SignPath. La
+  configurazione è in
+  [`.github/signpath/artifact-configuration.xml`](.github/signpath/artifact-configuration.xml)
+  e rifiuta un binario il cui `ProductName` o `ProductVersion` non corrisponde a
+  `VERSION`.
+- Salvare l'API token come secret `SIGNPATH_API_TOKEN`.
+- Salvare gli slug come variabili del repository: `SIGNPATH_ORGANIZATION_ID`,
+  `SIGNPATH_PROJECT_SLUG`, `SIGNPATH_SIGNING_POLICY_SLUG`,
+  `SIGNPATH_ARTIFACT_CONFIGURATION_SLUG`.
+
+Finché quelle variabili non esistono, la release esce non firmata e il workflow
+passa lo stesso. Con esse, ogni tag aggiunge questi passi:
+
+1. Il workflow carica `bin/Fenestra.exe` e apre una richiesta di firma.
+2. **Un manutentore approva la richiesta nell'interfaccia web di SignPath.** Nulla
+   viene firmato automaticamente; senza quell'approvazione il job attende e poi
+   fallisce.
+3. Il file firmato sostituisce la build, e il job si ferma se
+   `Get-AuthenticodeSignature` non riporta `Valid`.
+4. `SHA256SUMS` viene calcolato sul file firmato, non su quello non firmato.
+
+Controlla una release prima di annunciarla:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+```
+
 ## Versionamento
 
 `0.x` finché è alpha. Le modifiche incompatibili incrementano la versione minor. Le correzioni
