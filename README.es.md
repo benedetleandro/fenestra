@@ -193,6 +193,38 @@ sin telemetría. Sirve todos los archivos que hay bajo la carpeta abierta — no
 apuntes a un directorio con secretos. Consulta [SECURITY.es.md](SECURITY.es.md)
 para ver el modelo de amenazas completo y la [página de privacidad](https://benedetleandro.github.io/fenestra/privacy.html) para saber qué guardan este sitio y la aplicación.
 
+## Política de firma de código
+
+Los binarios de publicación para Windows están firmados, así que el archivo
+lleva una identidad de editor en lugar de llegar como una descarga anónima.
+Firma de código gratuita ofrecida por
+[SignPath.io](https://about.signpath.io), certificado por
+[SignPath Foundation](https://signpath.org). La firma se ejecuta en GitHub
+Actions, en un runner alojado por GitHub, solo desde este repositorio.
+
+- **Roles**: autores, revisores y aprobadores son los mantenedores de Fenestra —
+  hoy un único mantenedor,
+  [@benedetleandro](https://github.com/benedetleandro).
+- **Aprobación**: cada solicitud de firma se aprueba a mano.
+- **Alcance**: solo `Fenestra.exe`. Authenticode firma archivos PE, así que los
+  binarios de Linux y macOS no están cubiertos.
+- **Estado**: la 1.1.0 es anterior a esta política y no está firmada; las
+  versiones firmadas empiezan con la próxima versión.
+
+Verifica la descarga antes de ejecutarla:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+En Windows 11 con **Smart App Control** activado, un binario sin firma se
+rechaza de inmediato — no hay botón "ejecutar de todos modos" — y Code
+Integrity registra el evento `3077`. Por eso las publicaciones están firmadas, y
+por eso una compilación local recién hecha puede quedar bloqueada en esa
+máquina. Política completa:
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Hoja de ruta
 
 - [ ] `--root <carpeta>` para compilaciones cuya entrada está en una subcarpeta

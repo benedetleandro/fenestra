@@ -183,6 +183,35 @@ Fenestra is a local tool: loopback only, no TLS, no authentication, no
 telemetry. It serves every file under the opened folder — do not point it at a
 directory with secrets. See [SECURITY.md](SECURITY.md) for the full threat model and the [privacy page](https://benedetleandro.github.io/fenestra/privacy.html) for what this site and the app store.
 
+## Code signing policy
+
+Windows release binaries are code signed, so the file carries a publisher
+identity instead of arriving as an anonymous download. Free code signing
+provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). Signing runs in GitHub Actions, on
+a GitHub-hosted runner, from this repository only.
+
+- **Roles**: authors, reviewers and approvers are the Fenestra maintainers — a
+  single maintainer today, [@benedetleandro](https://github.com/benedetleandro).
+- **Approval**: every signing request is approved by hand.
+- **Scope**: `Fenestra.exe` only. Authenticode signs PE files, so the Linux and
+  macOS binaries are not covered.
+- **Status**: 1.1.0 predates this policy and is unsigned; signed releases start
+  with the next version.
+
+Verify a download before running it:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+On Windows 11 with **Smart App Control** enabled, an unsigned binary is refused
+outright — there is no "run anyway" button — and Code Integrity logs event
+`3077`. That is why releases are signed, and why a freshly compiled local build
+can be blocked on such a machine. Full policy:
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Roadmap
 
 - [ ] `--root <folder>` for builds whose entry lives in a subfolder

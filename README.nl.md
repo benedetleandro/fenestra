@@ -197,6 +197,36 @@ voor het volledige dreigingsmodel en de
 [privacypagina](https://benedetleandro.github.io/fenestra/privacy.html) voor wat
 deze site en de app opslaan.
 
+## Ondertekeningsbeleid
+
+Windows-releasebinaries zijn ondertekend, zodat het bestand een
+uitgeversidentiteit draagt in plaats van als anonieme download aan te komen.
+Gratis code signing verzorgd door [SignPath.io](https://about.signpath.io),
+certificaat van [SignPath Foundation](https://signpath.org). Het ondertekenen
+gebeurt in GitHub Actions, op een door GitHub gehoste runner, uitsluitend vanuit
+deze repository.
+
+- **Rollen**: auteurs, reviewers en goedkeurders zijn de Fenestra-maintainers —
+  nu één maintainer, [@benedetleandro](https://github.com/benedetleandro).
+- **Goedkeuring**: elke ondertekeningsaanvraag wordt handmatig goedgekeurd.
+- **Bereik**: alleen `Fenestra.exe`. Authenticode ondertekent PE-bestanden, dus
+  de Linux- en macOS-binaries vallen er niet onder.
+- **Status**: 1.1.0 is ouder dan dit beleid en niet ondertekend; ondertekende
+  releases beginnen bij de volgende versie.
+
+Controleer de download voordat je hem uitvoert:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+Op Windows 11 met **Smart App Control** aan wordt een niet-ondertekende binary
+direct geweigerd — er is geen knop "toch uitvoeren" — en Code Integrity logt
+gebeurtenis `3077`. Daarom zijn releases ondertekend, en daarom kan een vers
+gecompileerde lokale build op zo'n machine worden geblokkeerd. Volledig beleid:
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Roadmap
 
 - [ ] `--root <map>` voor builds waarvan de entry in een submap staat

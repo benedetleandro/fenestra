@@ -198,6 +198,38 @@ für das vollständige Bedrohungsmodell und die
 [Datenschutzseite](https://benedetleandro.github.io/fenestra/privacy.html) dafür,
 was diese Website und die App speichern.
 
+## Signaturrichtlinie
+
+Windows-Release-Binärdateien sind signiert, damit die Datei eine
+Herausgeberidentität trägt und nicht als anonymer Download ankommt. Kostenlose
+Code-Signierung von [SignPath.io](https://about.signpath.io), Zertifikat von
+[SignPath Foundation](https://signpath.org). Die Signierung läuft in GitHub
+Actions auf einem von GitHub gehosteten Runner, ausschließlich aus diesem
+Repository.
+
+- **Rollen**: Autoren, Reviewer und Freigeber sind die Fenestra-Maintainer —
+  derzeit ein einzelner Maintainer,
+  [@benedetleandro](https://github.com/benedetleandro).
+- **Freigabe**: jede Signaturanfrage wird manuell freigegeben.
+- **Umfang**: nur `Fenestra.exe`. Authenticode signiert PE-Dateien, daher sind
+  die Linux- und macOS-Binärdateien nicht abgedeckt.
+- **Stand**: 1.1.0 ist älter als diese Richtlinie und nicht signiert; signierte
+  Releases beginnen mit der nächsten Version.
+
+Prüfen Sie den Download, bevor Sie ihn ausführen:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+Unter Windows 11 mit aktivem **Smart App Control** wird eine unsignierte
+Binärdatei sofort abgelehnt — es gibt keine Schaltfläche „Trotzdem ausführen“ —
+und Code Integrity protokolliert Ereignis `3077`. Deshalb werden Releases
+signiert, und deshalb kann ein frisch kompilierter lokaler Build auf so einer
+Maschine blockiert werden. Vollständige Richtlinie:
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Roadmap
 
 - [ ] `--root <folder>` für Builds, deren Einstiegspunkt in einem Unterordner liegt

@@ -186,6 +186,37 @@ Fenestra è uno strumento locale: solo loopback, niente TLS, niente autenticazio
 telemetria. Serve ogni file presente nella cartella aperta — non puntarlo su una
 cartella con dei segreti. Vedi [SECURITY.it.md](SECURITY.it.md) per il modello di minaccia completo e la [pagina privacy](https://benedetleandro.github.io/fenestra/privacy.html) per sapere cosa memorizzano questo sito e l'app.
 
+## Politica di firma del codice
+
+I binari di release per Windows sono firmati, così il file porta un’identità di
+editore invece di arrivare come download anonimo. Firma del codice gratuita
+offerta da [SignPath.io](https://about.signpath.io), certificato di
+[SignPath Foundation](https://signpath.org). La firma viene eseguita in GitHub
+Actions, su un runner ospitato da GitHub, solo da questo repository.
+
+- **Ruoli**: autori, revisori e approvatori sono i manutentori di Fenestra —
+  oggi un unico manutentore,
+  [@benedetleandro](https://github.com/benedetleandro).
+- **Approvazione**: ogni richiesta di firma è approvata a mano.
+- **Ambito**: solo `Fenestra.exe`. Authenticode firma i file PE, quindi i binari
+  Linux e macOS non sono coperti.
+- **Stato**: la 1.1.0 precede questa politica e non è firmata; le release firmate
+  iniziano con la prossima versione.
+
+Verifica il download prima di eseguirlo:
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+Su Windows 11 con **Smart App Control** attivo, un binario non firmato viene
+rifiutato subito — non c’è un pulsante "esegui comunque" — e Code Integrity
+registra l’evento `3077`. Per questo le release sono firmate, e per questo una
+build locale appena compilata può essere bloccata su quella macchina. Politica
+completa:
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Roadmap
 
 - [ ] `--root <folder>` per le build la cui entry vive in una sottocartella

@@ -153,6 +153,37 @@ Un seul fichier C#, aucune dépendance, compilé avec le `csc.exe` fourni avec W
 
 Fenestra est un outil local : boucle locale uniquement, pas de TLS, pas d’authentification, pas de télémétrie. Il sert tous les fichiers du dossier ouvert — ne le pointez pas vers un répertoire contenant des secrets. Consultez [SECURITY.fr.md](SECURITY.fr.md) pour le modèle de menace complet et la [page de confidentialité](https://benedetleandro.github.io/fenestra/privacy.html) pour savoir ce que ce site et l’application stockent.
 
+## Politique de signature de code
+
+Les binaires de version Windows sont signés : le fichier porte une identité
+d’éditeur au lieu d’arriver comme un téléchargement anonyme. Signature de code
+gratuite fournie par [SignPath.io](https://about.signpath.io), certificat par
+[SignPath Foundation](https://signpath.org). La signature s’exécute dans GitHub
+Actions, sur un runner hébergé par GitHub, uniquement depuis ce dépôt.
+
+- **Rôles** : auteurs, relecteurs et approbateurs sont les mainteneurs de
+  Fenestra — un seul mainteneur aujourd’hui,
+  [@benedetleandro](https://github.com/benedetleandro).
+- **Approbation** : chaque demande de signature est approuvée manuellement.
+- **Périmètre** : `Fenestra.exe` seulement. Authenticode signe les fichiers PE,
+  donc les binaires Linux et macOS ne sont pas couverts.
+- **État** : la 1.1.0 est antérieure à cette politique et n’est pas signée ; les
+  versions signées commencent à la prochaine version.
+
+Vérifiez le téléchargement avant de l’exécuter :
+
+```powershell
+Get-AuthenticodeSignature .\Fenestra.exe | Format-List Status, SignerCertificate
+Get-FileHash .\Fenestra.exe -Algorithm SHA256   # must match SHA256SUMS
+```
+
+Sous Windows 11 avec **Smart App Control** activé, un binaire non signé est
+refusé d’emblée — il n’y a pas de bouton « exécuter quand même » — et Code
+Integrity enregistre l’événement `3077`. C’est pourquoi les versions sont
+signées, et pourquoi une compilation locale fraîche peut être bloquée sur une
+telle machine. Politique complète :
+[code-signing.html](https://benedetleandro.github.io/fenestra/code-signing.html).
+
 ## Feuille de route
 
 - [ ] `--root <folder>` pour les compilations dont le point d’entrée se trouve dans un sous-dossier
