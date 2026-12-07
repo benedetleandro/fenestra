@@ -56,6 +56,14 @@ telemetrie. De enige lokale voorkeuren zijn de gekozen taal en de weggeklikte
 privacyverklaring. Details:
 [privacypagina](https://benedetleandro.github.io/fenestra/privacy.html).
 
+## Versiecontroles
+
+De applicatie kan een statische `version.json` van de projectsite ophalen. Het
+verzoek bevat geen identificatie, geen gebruiksgegevens en geen projectnamen, en
+wordt zeven dagen gecachet. `--check-update` forceert een controle, en
+`FENESTRA_NO_UPDATE_TAB=1` schakelt de automatische controle en het
+update-tabblad uit. Er is geen telemetrie.
+
 ## Scope
 
 Buiten scope: kwetsbaarheden waarbij de aanvaller al lokale code-uitvoering moet

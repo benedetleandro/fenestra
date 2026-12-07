@@ -38,6 +38,14 @@ Ce qui n’est **pas** protégé, par conception :
 
 Le site web et l’application n’utilisent ni cookies, ni outils d’analyse, ni publicité, ni télémétrie. Les seules préférences locales sont la langue choisie et l’avis de confidentialité que vous avez fermé. Détails : [page de confidentialité](https://benedetleandro.github.io/fenestra/privacy.html).
 
+## Vérifications de version
+
+L'application peut récupérer un `version.json` statique depuis le site du
+projet. La requête ne contient aucun identifiant, aucune donnée d'usage ni nom
+de projet, et elle est mise en cache sept jours. `--check-update` force une
+vérification, et `FENESTRA_NO_UPDATE_TAB=1` désactive la vérification
+automatique et l'onglet de mise à jour. Il n'y a pas de télémétrie.
+
 ## Périmètre
 
 Hors périmètre : les vulnérabilités qui nécessitent que l’attaquant dispose déjà d’une exécution de code locale, ainsi que les problèmes causés par l’ouverture d’un dossier contenant des secrets.

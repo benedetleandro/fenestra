@@ -52,6 +52,14 @@ Il sito web e l'applicazione non usano cookie, analisi, pubblicità né
 telemetria. Le uniche preferenze locali sono la lingua scelta e l'avviso sulla privacy
 chiuso. Dettagli: [pagina privacy](https://benedetleandro.github.io/fenestra/privacy.html).
 
+## Controlli di versione
+
+L'applicazione può scaricare un `version.json` statico dal sito del progetto. La
+richiesta non contiene identificativi, dati di utilizzo né nomi di progetti, e
+viene messa in cache per sette giorni. `--check-update` forza un controllo, e
+`FENESTRA_NO_UPDATE_TAB=1` disattiva il controllo automatico e la scheda di
+aggiornamento. Non c'è telemetria.
+
 ## Ambito
 
 Fuori ambito: vulnerabilità che presuppongono che l'attaccante possa già eseguire codice

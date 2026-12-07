@@ -56,6 +56,14 @@ und keine Telemetrie. Die einzigen lokalen Einstellungen sind die gewählte Spra
 der weggeklickte Datenschutzhinweis. Details:
 [Datenschutzseite](https://benedetleandro.github.io/fenestra/privacy.html).
 
+## Versionsprüfungen
+
+Die Anwendung kann eine statische `version.json` von der Projektseite laden. Die
+Anfrage enthält keine Kennung, keine Nutzungsdaten und keine Projektnamen und
+wird sieben Tage lang zwischengespeichert. `--check-update` erzwingt eine
+Prüfung, und `FENESTRA_NO_UPDATE_TAB=1` deaktiviert die automatische Prüfung und
+den Update-Tab. Es gibt keine Telemetrie.
+
 ## Geltungsbereich
 
 Nicht im Geltungsbereich: Schwachstellen, die voraussetzen, dass der Angreifer

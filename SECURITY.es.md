@@ -53,6 +53,14 @@ El sitio web y la aplicación no usan cookies, analítica, publicidad ni telemet
 Las únicas preferencias locales son el idioma elegido y el aviso de privacidad
 descartado. Detalles: [página de privacidad](https://benedetleandro.github.io/fenestra/privacy.html).
 
+## Comprobaciones de versión
+
+La aplicación puede pedir un `version.json` estático del sitio del proyecto. La
+petición no contiene identificadores, datos de uso ni nombres de proyectos, y se
+cachea durante siete días. `--check-update` fuerza una comprobación, y
+`FENESTRA_NO_UPDATE_TAB=1` desactiva la comprobación automática y la pestaña de
+actualización. No hay telemetría.
+
 ## Alcance
 
 Fuera del alcance: las vulnerabilidades que exigen que el atacante ya tenga
