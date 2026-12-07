@@ -11,7 +11,7 @@
   <style>html.i18n-pending body { visibility: hidden; } html { background: #08090c; }</style>
   <noscript><style>html.i18n-pending body { visibility: visible; }</style></noscript>
   <script>setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 3000);</script>
-  <link rel="stylesheet" href="styles.css?v=1.1.0.3">
+  <link rel="stylesheet" href="styles.css?v=1.1.0.4">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
           </article>
           <article>
             <h2 data-i18n="privacy.s4t">The application</h2>
-            <p data-i18n="privacy.s4d">Fenestra runs on your computer. It does not send telemetry, usage data or the names of your projects. If version checks are added, they will be described here before being enabled.</p>
+            <p data-i18n-html="privacy.s4d">Fenestra runs on your computer. It does not send telemetry, usage data or the names of your projects. The only outbound request is an update check: a static <code>version.json</code> from this site, at most once every seven days, carrying no identifier beyond a <code>Fenestra/&lt;version&gt;</code> user agent. <code>--check-update</code> forces a check, and <code>FENESTRA_NO_UPDATE_TAB=1</code> disables the automatic check and the update tab.</p>
           </article>
           <article class="privacy-wide">
             <h2 data-i18n="privacy.s5t">Your choices</h2>
@@ -113,7 +113,7 @@
     </div>
   </footer>
 
-  <script src="locales.js?v=1.1.0.3"></script>
-  <script src="app.js?v=1.1.0.3"></script>
+  <script src="locales.js?v=1.1.0.4"></script>
+  <script src="app.js?v=1.1.0.4"></script>
 </body>
 </html>

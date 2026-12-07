@@ -169,7 +169,7 @@ window.FENESTRA_LOCALES.de = {
     "privacy.s2t": "Was in Ihrem Browser bleibt",
     "privacy.s3t": "Hosting",
     "privacy.s4t": "Die Anwendung",
-    "privacy.s4d": "Fenestra läuft auf Ihrem Computer. Es werden keine Telemetriedaten, Nutzungsdaten oder die Namen Ihrer Projekte gesendet. Sollten Versionsprüfungen ergänzt werden, werden sie hier beschrieben, bevor sie aktiviert werden.",
+    "privacy.s4d": "Fenestra läuft auf Ihrem Computer. Es werden keine Telemetriedaten, Nutzungsdaten oder die Namen Ihrer Projekte gesendet. Die einzige ausgehende Anfrage ist die Versionsprüfung: eine statische <code>version.json</code> dieser Seite, höchstens einmal alle sieben Tage, ohne andere Kennung als einen <code>Fenestra/&lt;Version&gt;</code>-User-Agent. <code>--check-update</code> erzwingt eine Prüfung, und <code>FENESTRA_NO_UPDATE_TAB=1</code> deaktiviert die automatische Prüfung und den Update-Tab.",
     "privacy.s5t": "Ihre Möglichkeiten",
     "privacy.updated": "Zuletzt aktualisiert: 3. November 2026.",
     "privacy.back": "Zurück zur Website →",

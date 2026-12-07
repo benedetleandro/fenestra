@@ -169,7 +169,7 @@ window.FENESTRA_LOCALES.fr = {
     "privacy.s2t": "Ce qui reste dans votre navigateur",
     "privacy.s3t": "Hébergement",
     "privacy.s4t": "L'application",
-    "privacy.s4d": "Fenestra s'exécute sur votre ordinateur. Elle n'envoie ni télémétrie, ni données d'utilisation, ni le nom de vos projets. Si des vérifications de version sont ajoutées, elles seront décrites ici avant d'être activées.",
+    "privacy.s4d": "Fenestra s'exécute sur votre ordinateur. Elle n'envoie ni télémétrie, ni données d'utilisation, ni le nom de vos projets. La seule requête sortante est la vérification de version : un <code>version.json</code> statique de ce site, au plus une fois tous les sept jours, sans autre identifiant qu'un user agent <code>Fenestra/&lt;version&gt;</code>. <code>--check-update</code> force une vérification, et <code>FENESTRA_NO_UPDATE_TAB=1</code> désactive la vérification automatique et l'onglet de mise à jour.",
     "privacy.s5t": "Vos choix",
     "privacy.updated": "Dernière mise à jour : 3 novembre 2026.",
     "privacy.back": "Retour au site →",

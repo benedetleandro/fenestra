@@ -169,7 +169,7 @@ window.FENESTRA_LOCALES.nl = {
     "privacy.s2t": "Wat in je browser blijft",
     "privacy.s3t": "Hosting",
     "privacy.s4t": "De applicatie",
-    "privacy.s4d": "Fenestra draait op je computer. Het verstuurt geen telemetrie, gebruiksgegevens of de namen van je projecten. Als er versiecontroles worden toegevoegd, worden die hier beschreven voordat ze worden ingeschakeld.",
+    "privacy.s4d": "Fenestra draait op je computer. Het verstuurt geen telemetrie, gebruiksgegevens of de namen van je projecten. Het enige uitgaande verzoek is de versiecontrole: een statische <code>version.json</code> van deze site, hoogstens één keer per zeven dagen, zonder andere identificatie dan een <code>Fenestra/&lt;versie&gt;</code>-user-agent. <code>--check-update</code> forceert een controle, en <code>FENESTRA_NO_UPDATE_TAB=1</code> schakelt de automatische controle en het update-tabblad uit.",
     "privacy.s5t": "Jouw keuzes",
     "privacy.updated": "Laatst bijgewerkt: 3 november 2026.",
     "privacy.back": "Terug naar de site →",

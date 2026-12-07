@@ -169,7 +169,7 @@ window.FENESTRA_LOCALES.es = {
     "privacy.s2t": "Qué se queda en tu navegador",
     "privacy.s3t": "Alojamiento",
     "privacy.s4t": "La aplicación",
-    "privacy.s4d": "Fenestra se ejecuta en tu equipo. No envía telemetría, datos de uso ni los nombres de tus proyectos. Si se añaden comprobaciones de versión, se describirán aquí antes de activarlas.",
+    "privacy.s4d": "Fenestra se ejecuta en tu equipo. No envía telemetría, datos de uso ni los nombres de tus proyectos. La única petición saliente es la comprobación de versión: un <code>version.json</code> estático de este sitio, como máximo una vez cada siete días, sin más identificador que un user agent <code>Fenestra/&lt;versión&gt;</code>. <code>--check-update</code> fuerza una comprobación, y <code>FENESTRA_NO_UPDATE_TAB=1</code> desactiva la comprobación automática y la pestaña de actualización.",
     "privacy.s5t": "Tus opciones",
     "privacy.updated": "Última actualización: 3 de noviembre de 2026.",
     "privacy.back": "Volver al sitio →",

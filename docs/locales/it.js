@@ -169,7 +169,7 @@ window.FENESTRA_LOCALES.it = {
     "privacy.s2t": "Cosa resta nel tuo browser",
     "privacy.s3t": "Hosting",
     "privacy.s4t": "L'applicazione",
-    "privacy.s4d": "Fenestra funziona sul tuo computer. Non invia telemetria, dati di utilizzo né i nomi dei tuoi progetti. Se verranno aggiunti controlli di versione, saranno descritti qui prima di essere attivati.",
+    "privacy.s4d": "Fenestra funziona sul tuo computer. Non invia telemetria, dati di utilizzo né i nomi dei tuoi progetti. L'unica richiesta in uscita è il controllo di versione: un <code>version.json</code> statico di questo sito, al massimo una volta ogni sette giorni, senza altro identificativo che uno user agent <code>Fenestra/&lt;versione&gt;</code>. <code>--check-update</code> forza un controllo, e <code>FENESTRA_NO_UPDATE_TAB=1</code> disattiva il controllo automatico e la scheda di aggiornamento.",
     "privacy.s5t": "Le tue scelte",
     "privacy.updated": "Ultimo aggiornamento: 3 novembre 2026.",
     "privacy.back": "Torna al sito →",

@@ -203,7 +203,7 @@
     "privacy.s3t": "Hospedagem",
     "privacy.s3d": "Este site é hospedado no GitHub Pages. O GitHub pode processar dados de conexão, como o endereço IP, por segurança e operação, conforme a <a href=\"https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement\" target=\"_blank\" rel=\"noopener\">declaração de privacidade do GitHub</a>.",
     "privacy.s4t": "O aplicativo",
-    "privacy.s4d": "O Fenestra roda no seu computador. Ele não envia telemetria, dados de uso ou os nomes dos seus projetos. Se verificações de versão forem adicionadas, elas serão descritas aqui antes de serem ativadas.",
+    "privacy.s4d": "O Fenestra roda no seu computador. Ele não envia telemetria, dados de uso ou os nomes dos seus projetos. A única requisição de saída é a checagem de atualização: um <code>version.json</code> estático deste site, no máximo uma vez a cada sete dias, sem nenhum identificador além de um user agent <code>Fenestra/&lt;versão&gt;</code>. <code>--check-update</code> força uma checagem, e <code>FENESTRA_NO_UPDATE_TAB=1</code> desativa a checagem automática e a aba de atualização.",
     "privacy.s5t": "Suas escolhas",
     "privacy.s5d": "Você pode apagar as preferências salvas a qualquer momento, bloquear armazenamento no navegador ou falar conosco pelo <a href=\"https://github.com/benedetleandro/fenestra/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>. Se você estiver na UE, também tem direitos previstos na GDPR.",
     "privacy.updated": "Última atualização: 3 de novembro de 2026.",
